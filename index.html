@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <title>Auto F1</title>
+    <style>
+        :root {
+            --Rosso-Corsa: #FF2800;
+            --Silver-Arrows: #B2B2B2;
+            --Racing-Navy: #fff;
+            --Papaya-Orange: #FF8700;
+            --British-Racing-Green: #004225;
+            --Heritage-Blue: #041E42;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            outline: none;
+            border: none;
+            text-decoration: none;
+            transition: .2s linear;
+        }
+
+        html {
+            font-size: 62.5%;
+            scroll-behavior: smooth;
+            scroll-padding-top: 6rem;
+            overflow-x: hidden;
+            scrollbar-width: thin;
+            scrollbar-color: #ff5733 #333;
+        }
+       /* body::-webkit-scrollbar {
+            display: none;
+        } */
+ 
+
+        section {
+            padding: 2rem 9%;
+        }
+
+        .heading {
+            text-align: center;
+            font-size: 5rem;
+            color: var(--Heritage-Blue);
+            padding: 1rem;
+            margin: 2rem 0;
+            background: var(--Silver-Arrows);
+        }
+
+        .heading span {
+            color: var(--Racing-Navy);
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 1rem;
+            border-radius: 5rem;
+            background: var(--Heritage-Blue);
+            color: var(--Rosso-Corsa);
+            padding: .9rem 3.5rem;
+            cursor: pointer;
+            font-size: 1.7rem;
+        }
+
+        .btn:hover {
+            background: var(--Rosso-Corsa);
+            color: var(--Heritage-Blue);
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--Silver-Arrows);
+            padding: 2rem 9%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 1000;
+            box-shadow: 0 .5rem 1rem var(--Heritage-Blue);
+        }
+
+        header .logo {
+            font-size: 3rem;
+            color: var(--Heritage-Blue);
+            font-weight: bolder;
+        }
+
+        header .logo span {
+            color: var(--Rosso-Corsa);
+        }
+
+        header .navbar a {
+            font-size: 2rem;
+            padding: 0 1.5rem;
+            color: var(--Heritage-Blue);
+        }
+
+        header .navbar a:hover {
+            color: var(--Rosso-Corsa);
+        }
+
+        header .icons a {
+            font-size: 2.5rem;
+            color: var(--Heritage-Blue);
+            margin-left: 1.5rem;
+        }
+
+        header .icons a:hover {
+            color: var(--Rosso-Corsa);
+        }
+
+        header #toggler {
+            display: none;
+        }
+
+        header .fa-bars {
+            font-size: 3rem;
+            color: var(--Heritage-Blue);
+            border-radius: .5rem;
+            padding: .5rem 1.5rem;
+            cursor: pointer;
+        }
+
+        .home {
+            display: flex;
+            align-items: center;
+            min-height: 100vh;
+            background: url(ea.jpg);
+            background-size: cover;
+            background-position: center;
+        }
+
+        .home .content {
+            max-width: 50rem;
+        }
+
+        .home .content h3 {
+            font-size: 6rem;
+            color: var(--Heritage-Blue);
+        }
+
+        .home .content span {
+            font-size: 3.5rem;
+            color: var(--Rosso-Corsa);
+            padding: 1rem 0;
+            line-height: 1.5;
+        }
+
+        .home .content p {
+            font-size: 1.5rem;
+            color: var(--Racing-Navy);
+            padding: 1rem 0;
+            line-height: 1.5;
+        }
+
+        .about .row {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            padding: 2rem 0;
+            padding-bottom: 3rem;
+        }
+
+        .about .row .car {
+            flex: 1 1 40rem;
+            position: relative;
+        }
+
+        .about .row .car img {
+            width: 100%;
+            border: 1.5rem solid var(--Rosso-Corsa);
+            border-radius: .5rem;
+            box-shadow: 0 .5rem 1rem var(--Heritage-Blue);
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about .row .car h3 {
+            background: var(--Silver-Arrows);
+            color: var(--Rosso-Corsa);
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 3rem;
+            width: 100%;
+            padding: 1rem 2rem;
+            text-align: center;
+            mix-blend-mode: screen;
+        }
+
+        .about .row .content {
+            flex: 1 1 40rem;
+        }
+
+        .about .row .content h3 {
+            font-size: 3rem;
+            color: var(--British-Racing-Green);
+        }
+
+        .about .row .content p {
+            font-size: 1.5rem;
+            color: var(--Silver-Arrows);
+            padding: .5rem 0;
+            padding-top: 1rem;
+        }
+
+        .icons-conta {
+            overflow: scroll;
+            background: var(--Papaya-Orange);
+        }
+
+        .icons-conta h1 {
+            color: var(--Heritage-Blue);
+            background: var(--Rosso-Corsa);
+            text-align: center;
+            border-radius: 1.5rem;
+            padding: 1rem 0;
+            line-height: 1.5;
+        }
+
+
+        .icons {
+            display: flex;
+            align-items: center;
+            margin-bottom: 50px;
+            gap: 40px;
+        }
+
+        .icons img {
+            width: 600px;
+            height: auto;
+            border-radius: 15px;
+            border: 2px solid var(--Heritage-Blue);
+        }
+
+
+        .text-content {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .icons h3 {
+            font-size: 36px;
+            margin: 0;
+            color: var(--Racing-Navy);
+        }
+
+        .icons span {
+            font-size: 18px;
+            color: #555;
+            line-height: 1.5;
+            max-width: 500px;
+        }
+
+        .fan .box-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .fan .box-container .box {
+            flex: 1 1 30rem;
+            box-shadow: 0 .5rem 1.5rem var(--Heritage-Blue);
+            border-radius: .5rem;
+            padding: 3rem 2rem;
+            position: relative;
+            border: .1rem solid var(--Heritage-Blue);
+        }
+
+        .fan .box-container .box .fa-quote-right {
+            position: absolute;
+            bottom: 3rem;
+            right: 3rem;
+            font-size: 6rem;
+            color: var(--Silver-Arrows);
+        }
+
+        .fan .box-container .box .stars i {
+            color: var(--Heritage-Blue);
+            font-size: 2rem;
+
+        }
+
+        .fan .box-container .box p {
+            color: var(--Rosso-Corsa);
+            font-size: 2rem;
+            line-height: 1.5;
+            padding-top: 1.5rem;
+        }
+
+        .fan .box-container .box .user {
+            display: flex;
+            align-items: center;
+            padding-top: 2rem;
+        }
+
+        .fan .box-container .box .user img {
+            height: 6rem;
+            width: 6rem;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 1rem;
+        }
+
+        .fan .box-container .box .user h3 {
+            font-size: 2rem;
+            color: var(--Papaya-Orange);
+        }
+
+        .fan .box-container .box .user span {
+            font-size: 1.5rem;
+            color: var(--Silver-Arrows);
+        }
+
+        .contact .row {
+            display: flex;
+            flex-wrap: wrap-reverse;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .contact .row form {
+            flex: 1 1 40rem;
+            padding: 2rem 2.5rem;
+            box-shadow: 0 .5rem 1.5rem var(--Heritage-Blue);
+            border: .1rem solid var(--Heritage-Blue);
+            background: var(--Silver-Arrows);
+            border-radius: .5rem;
+        }
+
+        .contact .row .image {
+            flex: 1 1 40rem;
+        }
+
+        .contact .row .image img {
+            width: 100%;
+        }
+
+        .contact .row form .box {
+            padding: 1rem;
+            font-size: 1.7rem;
+            color: var(--Rosso-Corsa);
+            text-transform: none;
+            border: .1rem solid var(--Papaya-Orange);
+            border-radius: .5rem;
+            margin: .7rem 0;
+            width: 100%;
+        }
+
+        .contact .row form .box:focus {
+            border-color: var(--Racing-Navy);
+        }
+
+        .contact .row form textarea {
+            height: 15rem;
+            resize: none;
+        }
+
+        .footer {
+            background: #5D76A9;
+        }
+
+        .footer .box-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .footer .box-container .box {
+            flex: 1 1 25rem;
+        }
+
+        .footer .box-container .box h3 {
+            color: var(--British-Racing-Green);
+            font-size: 2.5rem;
+            padding: 1rem 0;
+        }
+
+        .footer .box-container .box a {
+            display: block;
+            color: var(--Silver-Arrows);
+            font-size: 2.5rem;
+            padding: 1rem 0;
+        }
+
+        .footer .box-container .box a:hover {
+            color: var(--Rosso-Corsa);
+            text-decoration: underline;
+        }
+
+        .login-btn {
+            border: none;
+            outline: none;
+            color: #555;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 10px 18px;
+            border-radius: 3px;
+            cursor: pointer;
+            background: #fff;
+        }
+
+        .form-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            max-width: 720px;
+            width: 100%;
+            background: #fff;
+            border: 2px solid #000;
+            transform: translate(-50%, -50%);
+        }
+
+        .form-popup .form-box {
+            display: flex;
+        }
+
+        .form-box .form-details {
+            max-width: 330px;
+            width: 100%;
+            background: url("ea.jpg");
+            color: #fff;
+            display: flex;
+            text-align: center;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .form-box h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-box .form-content {
+            width: 100%;
+            padding: 35px;
+        }
+
+        form .input-field {
+            height: 50px;
+            width: 100%;
+            margin-top: 20px;
+            position: relative;
+        }
+
+        form .input-field input {
+            width: 100%;
+            height: 100%;
+            outline: none;
+            padding: 0 15px;
+            font-size: .95rem;
+            border-radius: 3px;
+            border: 2px solid #000;
+        }
+
+        .input-field input:focus {
+            border-color: #5D76A9;
+        }
+
+        .input-field input:is(:focus, :valid) {
+            padding: 16px 15px 0;
+        }
+
+        form .input-field label {
+            position: absolute;
+            top: 50%;
+            left: 15px;
+            color: #717171;
+            pointer-events: none;
+            transform: translateY(-50%);
+            transition: 0.2s ease;
+        }
+
+        form .input-field input:is(:focus, :valid)~label {
+            color: var(--Heritage-Blue);
+            font-size: .75rem;
+            transform: translateY(-120%);
+        }
+
+        .form-box a {
+            color: #5D76A9;
+            text-decoration: none;
+        }
+
+        .form-box a:hover {
+            text-decoration: underline;
+        }
+
+        .form-box .forgot-password {
+            display: inline-flex;
+            margin-top: 14px;
+            font-size: .95rem;
+        }
+
+        .form-box .botton-link {
+            text-align: center;
+        }
+
+        form button {
+            width: 100%;
+            outline: none;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 14px 0;
+            border-radius: 3px;
+            margin: 25px 0;
+            color: #fff;
+            cursor: pointer;
+            background: var(--Rosso-Corsa);
+            transition: 0.2s ease;
+        }
+
+        form button:hover {
+            background: var(--Papaya-Orange);
+        }
+
+        .form-box :where(.forgot-password, .policy-text) {
+            display: inline-flex;
+            margin-top: 14px;
+            font-size: 0.95rem;
+        }
+
+        .form-box .signup {
+            display: none;
+        }
+
+        @media (max-width:991px) {
+            html {
+                font-size: 55%;
+            }
+
+            header {
+                padding: 2rem;
+            }
+
+            section {
+                padding: 2rem;
+            }
+
+            .home {
+                background-position: left;
+            }
+        }
+
+        @media (max-width:768px) {
+            header .fa-bars {
+                display: block;
+            }
+
+            header .navbar {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--Silver-Arrows);
+                border-top: .1rem solid var(--British-Racing-Green);
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+            }
+
+            header #toggler:checked~.navbar {
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+            }
+
+            header .navbar a {
+                margin: 1.5rem;
+                padding: 1.5rem;
+                background: var(--Racing-Navy);
+                border-top: .1rem solid var(--British-Racing-Green);
+                display: block;
+            }
+
+            .home .content h3 {
+                font-size: 5rem;
+            }
+
+            .home .content span {
+                font-size: 2.5rem;
+            }
+
+
+            .icons {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 20px;
+            }
+
+            .icons img {
+                width: 100%;
+                max-width: 450px;
+                height: auto;
+            }
+
+            .text-content {
+                align-items: center;
+            }
+
+            .icons h3 {
+                font-size: 28px;
+            }
+
+            .icons span {
+                font-size: 16px;
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width:450px) {
+            html {
+                font-size: 50%;
+            }
+
+            .heading {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <input type="checkbox" name="" id="toggler"></input>
+        <label for="toggler" class="fas fa-bars"></label>
+        <a href="" class="logo">Auto F1<span>.</span></a>
+        <nav class="navbar">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#auto">Auto</a>
+            <a href="#fan">Fan</a>
+            <a href="#contact">Contact</a>
+            <!-- <button class="login-btn">LOG IN</button> -->
+        </nav>
+        <div class="icons">
+            <a href="#" class="fas fa-heart"></a>
+            <a href="#" class="fas fa-car"></a>
+            <a href="#" class="fas fa-user"></a>
+        </div>
+    </header>
+    <!-- <div class="form-popup login">
+        <div class="form-box">
+            <div class="form-details">
+                <h2>Welcome Back</h2>
+            </div>
+            <div class="form-content">
+                <h2>Login</h2>
+                <form action="#">
+                    <div class="input-field">
+                        <input type="text" required>
+                        <label>Email</label>
+                    </div>
+                    <div class="input-field">
+                        <input type="password" required>
+                        <label>Password</label>
+                    </div>
+                    <a href="#" class="forgot-password">Forgot password?</a>
+                    <button type="submit">Log In</button>
+                </form>
+                <div class="botton-link">
+                    Don`t have an account?
+                    <a href="#">Sing up</a>
+                </div>
+            </div>
+        </div>
+        <div class="form-box signup">
+            <div class="form-details">
+                <h2>Create Account</h2>
+            </div>
+            <div class="form-content">
+                <h2>Sign up</h2>
+                <form action="#">
+                    <div class="input-field">
+                        <input type="email" required>
+                        <label>Email</label>
+                    </div>
+                    <div class="input-field">
+                        <input type="password" required>
+                        <label>Password</label>
+                    </div>
+                    <div class="policy-text">
+                        <input type="checkbox" id="policy">
+                        <label for="policy">
+                            I agree to the <a href="#">Terms & Conditions</a>
+                        </label>
+                    </div>
+                    <button type="submit">Sign Up</button>
+                </form>
+                <div class="botton-link">
+                    Already have an account? <a href="#">Login</a>
+                </div>
+            </div>
+        </div> -->
+    </div>
+    </div>
+    <section class="home" id="home">
+        <div class="content">
+            <h3>New car</h3>
+            <span>Fast & strong car</span>
+            <p>Formula 1 cars are masterpieces of aerodynamics that generate enough downforce to theoretically drive
+                upside down on the ceiling of a tunnel at high speeds.
+                Their 1.6-liter hybrid power units produce over 1,000 horsepower, launching the car from 0 to 100 km/h
+                in just 2.6 seconds.</p>
+            <a href="https://www.youtube.com/watch?v=hMtOmZYLEOQ " target="_blank" class="btn">F1 - your life</a>
+        </div>
+    </section>
+    <section class="about" id="about">
+        <h1 class="heading"><span> about </span> us </h1>
+        <div class="row">
+            <div class="car">
+                <img src="f1-2024-sao-paulo-gp-race-start_f.webp" alt="car" class="car">
+                <h3>🏆 F1 🏁</h3>
+            </div>
+            <div class="content">
+                <h3>Why F1?!</h3>
+                <p>Being a fan or participant connects you to the pinnacle of human ingenuity, where cutting-edge
+                    technology and elite athleticism collide at over 300 km/h.
+                    It is a thrilling world of high-stakes strategy and split-second drama that constantly pushes the
+                    limits of what is physically possible.</p>
+                <a href="https://www.youtube.com/watch?v=OHfxjZXIG0Q" target="_blank" class="btn">learn more</a>
+            </div>
+        </div>
+    </section>
+    <section class="icons-conta" id="auto">
+        <h1>Top F1 2025 year</h1>
+        <div class="icons">
+            <img src="images.jpg" alt="car">
+            <h3>McLaren Formula 1 Team</h3>
+            <span>Currently considered the fastest car on the grid thanks to its superior aerodynamics and consistency
+                across different tracks.</span>
+        </div>
+        <div class="icons">
+            <img src="завантаження.jpg" alt="car">
+            <h3>Oracle Red Bull Racing</h3>
+            <span>Despite increased competition, Red Bull remains a dominant force led by brilliant engineering and
+                tactical precision.</span>
+        </div>
+        <div class="icons">
+            <img src="завантаження (1).jpg" alt="car">
+            <h3>Scuderia Ferrari</h3>
+            <span>The Italian stable has shown incredible pace this year, consistently fighting for poles and race wins
+                at every Grand Prix</span>
+        </div>
+        <div class="icons">
+            <img src="images (1).jpg" alt="car">
+            <h3>Mercedes-AMG PETRONAS F1 Team</h3>
+            <span>The team has successfully returned to the front of the pack, securing podiums and key victories
+                following significant car updates.</span>
+        </div>
+    </section>
+    <section class="fan" id="fan">
+        <h1 class="heading"> Fan <span> emotions </span> </h1>
+        <div class="box-container">
+            <div class="box">
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                        class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p>It's a unique blend of glamour, technology, and pure drive.</p>
+                <div class="user">
+                    <img src="images (2).jpg" alt="">
+                    <div class="user-info">
+                        <h3>Marry deo</h3>
+                        <span>actor</span>
+                    </div>
+                </div>
+                <i class="fas fa-quote-right quote"></i>
+            </div>
+
+            <div class="box">
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                        class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p>Roar of engines and space-age speeds make you feel the progress.</p>
+                <div class="user">
+                    <img src="завантаження (3).jpg" alt="">
+                    <div class="user-info">
+                        <h3>Mykhailo jerd</h3>
+                        <span>fan</span>
+                    </div>
+                </div>
+                <i class="fas fa-quote-right"></i>
+            </div>
+
+            <div class="box">
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                        class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p>Engineering genius and iron nerves of pilots merge into one.</p>
+                <div class="user">
+                    <img src="завантаження (2).jpg" alt="">
+                    <div class="user-info">
+                        <h3>Max Verstappen</h3>
+                        <span>racer</span>
+                    </div>
+                </div>
+                <i class="fas fa-quote-right quote"></i>
+            </div>
+        </div>
+    </section>
+    <section class="contact" id="contact">
+        <h1 class="heading"><span> contact </span> us </h1>
+        <div class="row">
+            <form action="">
+                <input type="text" placeholder="name" class="box">
+                <input type="email" placeholder="email" class="box">
+                <input type="year" placeholder="year" class="box">
+                <input type="number" placeholder="number" class="box">
+                <textarea name="" class="box" placeholder="message" cols="30" row="10"></textarea>
+                <input type="submit" value="send message" class="btn">
+            </form>
+            <div class="image">
+                <img src="484462740_933166069028286_7250952796207221098_n.jpg" alt="">
+            </div>
+        </div>
+    </section>
+    <section class="footer">
+        <div class="box-container">
+            <div class="box">
+                <h3>guick links</h3>
+                <a href="#">home</a>
+                <a href="#">about</a>
+                <a href="#">auto</a>
+                <a href="#">fan</a>
+                <a href="#">contact</a>
+            </div>
+            <div class="box">
+                <h3>extra links</h3>
+                <a href="#">my account</a>
+                <a href="#">my favorite team</a>
+                <a href="#">contact</a>
+            </div>
+            <div class="box">
+                <h3>location</h3>
+                <a href="#">Europe</a>
+                <a href="#">Azia</a>
+                <a href="#">Australia</a>
+                <a href="#">America</a>
+            </div>
+            <div class="box">
+                <h3>contact info</h3>
+                <a href="#">(+380)-97-653-23-45</a>
+                <a href="#">example@gmail.com</a>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>
